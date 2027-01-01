@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="End-to-end automated AWS DevOps CI/CD pipeline demo using GitHub, Jenkins, Docker, and AWS EC2.">
+  <title>AWS DevOps CI/CD Pipeline | v1.0.0</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#overview" class="brand">
+        <span class="brand-icon" aria-hidden="true">CI</span>
+        <span class="brand-text">AWS DevOps <span>Pipeline</span></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#stack">Tech Stack</a></li>
+          <li><a href="#environment">Environment</a></li>
+        </ul>
+      </nav>
+      <span class="status-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        LIVE &bull; v1.0.0
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Automated Cloud Deployment Demo</p>
+        <h1>End-to-End <span>CI/CD Pipeline</span> on AWS EC2</h1>
+        <p class="hero-subtitle">
+          Every code push to GitHub automatically triggers Jenkins to build, test,
+          containerize with Docker, and deploy this web application to an Ubuntu
+          server on AWS EC2 — with zero manual steps.
+        </p>
+        <div class="hero-actions">
+          <a href="#pipeline" class="btn btn-primary">Explore Pipeline Stages</a>
+          <a href="#stack" class="btn btn-secondary">View Tech Stack</a>
+        </div>
+        <div class="version-card" aria-label="Current release summary">
+          <div class="version-item">
+            <span class="label">Release Version</span>
+            <strong class="value accent">v1.0.0</strong>
+          </div>
+          <div class="version-item">
+            <span class="label">Deployment Method</span>
+            <strong class="value">Jenkins + Docker</strong>
+          </div>
+          <div class="version-item">
+            <span class="label">Target Host</span>
+            <strong class="value">AWS EC2 (Ubuntu 22.04)</strong>
+          </div>
+          <div class="version-item">
+            <span class="label">Build Status</span>
+            <strong class="value success">Initial Build Ready</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Automation Workflow</p>
+          <h2>5-Stage Jenkins CI/CD Pipeline</h2>
+          <p class="section-subtitle">
+            Each stage runs automatically inside Jenkins using a declarative
+            <code>Jenkinsfile</code> stored alongside the application code.
+          </p>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="stage-card">
+            <span class="stage-number">01</span>
+            <h3>Checkout</h3>
+            <p>Pulls the latest source code from the GitHub repository whenever a change is pushed.</p>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-number">02</span>
+            <h3>Build</h3>
+            <p>Validates the project directory layout and prepares static HTML and CSS files for packaging.</p>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-number">03</span>
+            <h3>Test</h3>
+            <p>Runs automated shell script checks to verify required files, tags, and stylesheets exist.</p>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-number">04</span>
+            <h3>Docker Build</h3>
+            <p>Creates a lightweight Nginx-based Docker image containing the verified web application.</p>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-number">05</span>
+            <h3>Deploy</h3>
+            <p>Stops any old container, starts the updated container on port 80, and confirms it is running.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Core Technologies</p>
+          <h2>Built With Industry-Standard DevOps Tools</h2>
+          <p class="section-subtitle">
+            A practical, fresher-friendly stack demonstrating version control,
+            cloud compute, containerization, and continuous delivery.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card">
+            <span class="tag">Cloud Compute</span>
+            <h3>AWS EC2</h3>
+            <p>Provides the virtual Linux server in the AWS cloud that hosts Jenkins, Docker, and the live app.</p>
+          </article>
+
+          <article class="stack-card">
+            <span class="tag">Operating System</span>
+            <h3>Ubuntu 22.04 LTS</h3>
+            <p>Stable, long-term support Linux distribution widely used for production servers and cloud labs.</p>
+          </article>
+
+          <article class="stack-card">
+            <span class="tag">Source Control</span>
+            <h3>Git &amp; GitHub</h3>
+            <p>Tracks code history, supports collaboration, and triggers the automated CI/CD pipeline on push.</p>
+          </article>
+
+          <article class="stack-card">
+            <span class="tag">CI/CD Automation</span>
+            <h3>Jenkins</h3>
+            <p>Orchestrates checkout, build, test, Docker image creation, and container deployment automatically.</p>
+          </article>
+
+          <article class="stack-card">
+            <span class="tag">Containerization</span>
+            <h3>Docker</h3>
+            <p>Packages the HTML/CSS app and Nginx web server into an isolated, reproducible container image.</p>
+          </article>
+
+          <article class="stack-card">
+            <span class="tag">Scripting</span>
+            <h3>Shell Scripting</h3>
+            <p>Automates validation checks, cleanup of old containers, and deployment verification steps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="environment" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Runtime Profile</p>
+          <h2>Deployment Configuration</h2>
+        </div>
+
+        <div class="info-table-wrapper">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th>Value</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Application Version</td>
+                <td><code>v1.0.0</code></td>
+                <td>Updated in Phase 6 to verify automatic redeployment</td>
+              </tr>
+              <tr>
+                <td>Web Server</td>
+                <td><code>Nginx (Alpine)</code></td>
+                <td>Serves static HTML and CSS fast inside Docker</td>
+              </tr>
+              <tr>
+                <td>Exposed Port</td>
+                <td><code>80 (HTTP)</code></td>
+                <td>Allows public browser access via the EC2 IP address</td>
+              </tr>
+              <tr>
+                <td>Jenkins Port</td>
+                <td><code>8080</code></td>
+                <td>Web dashboard for managing pipeline jobs</td>
+              </tr>
+              <tr>
+                <td>SSH Access Port</td>
+                <td><code>22</code></td>
+                <td>Secure remote terminal access to the EC2 instance</td>
+              </tr>
+              <tr>
+                <td>Source Branch</td>
+                <td><code>main</code></td>
+                <td>Primary Git branch monitored by Jenkins</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>AWS DevOps CI/CD Pipeline Project &mdash; Built from scratch with HTML, CSS, Shell, GitHub, Jenkins, Docker &amp; AWS EC2.</p>
+      <p class="footer-note">Phase 1 &bull; Application Development &bull; Release v1.0.0</p>
+    </div>
+  </footer>
+</body>
+</html>
